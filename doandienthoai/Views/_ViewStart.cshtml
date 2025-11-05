@@ -1,0 +1,16 @@
+﻿
+@{
+    var excludedActions = new[] { "Index", "ChiTietDanhMuc", "ChiTietSanPham", "ThanhToan", "DangNhap", "DangKy" };
+    var controllerName = ViewContext.RouteData.Values["controller"]?.ToString();
+    var actionName = ViewContext.RouteData.Values["action"]?.ToString();
+
+    // Thêm điều kiện kiểm tra controller là "Search"
+    if ((controllerName == "Home" && excludedActions.Contains(actionName)) || controllerName == "Search" || controllerName == "Cart" || controllerName == "Thanhtoan")
+    {
+        Layout = null; // Không áp dụng layout
+    }
+    else
+    {
+        Layout = "~/Views/Shared/_Layout.cshtml"; // Áp dụng layout cho các trang khác
+    }
+}

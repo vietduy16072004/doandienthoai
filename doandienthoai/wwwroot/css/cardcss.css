@@ -1,0 +1,107 @@
+﻿.product-element {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    width: 100%;
+    height: 400px;
+}
+
+    .card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+.card-img-top {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    padding: 10px;
+    background-color: #fff;
+}
+
+.card-body {
+    padding: 15px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.card-text {
+    margin: 10px 0;
+    font-size: 16px;
+    color: #555;
+    text-decoration: none !important;
+    white-space: normal;
+    overflow-wrap: break-word;
+    min-height: 40px;
+}
+
+.card-body::after {
+    content: '';
+    flex-grow: 1;
+}
+
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border-bottom: none;
+    box-shadow: none;
+}
+
+.product-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    border-bottom: none;
+}
+
+.product-info {
+    text-align: center;
+    padding: 10px;
+    justify-content: flex-end;
+    margin-top: auto;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0;
+    overflow-wrap: break-word;
+}
+
+.product-price {
+    font-size: 16px;
+    color: #ff6f61;
+    font-weight: bold;
+    margin-top: auto;
+}
+/* Reset mặc định */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}

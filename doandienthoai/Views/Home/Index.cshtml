@@ -1,0 +1,383 @@
+﻿@using System.Linq
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneStore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://kit.fontawesome.com/2c6b4ea792.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="~/css/index.css">
+    <link rel="stylesheet" href="~/css/cardcss.css">
+    <script src="https://kit.fontawesome.com/2c6b4ea792.js" crossorigin="anonymous"></script>
+
+
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        /* Navigation Bar */
+        #navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        /* Header Content */
+        .nav {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo */
+        #logo_brand {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            color: #000;
+        }
+
+            #logo_brand svg {
+                margin-left: 8px;
+                fill: #000;
+            }
+
+            #logo_brand a {
+                text-decoration: none;
+                color: inherit;
+                display: flex;
+                align-items: center;
+            }
+
+        /* Search Bar */
+        .search-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            background-color: #f5f6f7;
+            border-radius: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-icon {
+            margin-right: 10px;
+            color: #606770;
+            font-size: 18px;
+        }
+
+        .search-input {
+            border: none;
+            background: none;
+            width: 100%;
+            outline: none;
+            font-size: 16px;
+            color: #333;
+        }
+
+            .search-input::placeholder {
+                color: #606770;
+            }
+
+        /* Buttons */
+        .btn-singin, .btn-register, .btn-secondary.dropdown-toggle {
+            background-color: transparent;
+            border: none;
+            color: #000;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+            .btn-singin:hover, .btn-register:hover, .btn-secondary.dropdown-toggle:hover {
+                transform: translateY(-2px);
+            }
+
+        /* Cart Icon */
+        .cart-icon {
+            font-size: 24px;
+            color: #333;
+            text-decoration: none;
+            margin-left: 15px;
+            transition: color 0.3s ease;
+        }
+
+            .cart-icon:hover {
+                color: #007bff;
+            }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            min-width: 200px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+        }
+
+            .dropdown-menu .dropdown-item {
+                padding: 10px 20px;
+                color: #333;
+                text-decoration: none;
+                font-size: 14px;
+                transition: background-color 0.3s ease;
+            }
+
+                .dropdown-menu .dropdown-item:hover {
+                    background-color: #f0f0f0;
+                    color: #000;
+                }
+
+        #pagination .btn {
+            margin: 0 5px;
+        }
+
+            #pagination .btn.active {
+                background-color: #007bff;
+                color: white;
+            }
+
+        /* Tùy chỉnh giao diện cho thanh tìm kiếm */
+        .custom-input {
+            width: 100px; /* Tăng chiều dài của thanh nhập liệu */
+            padding: 10px 15px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 50px;
+            transition: all 0.3s ease-in-out; /* Thêm hiệu ứng chuyển động */
+        }
+
+        /* Khi người dùng hover vào input */
+        .custom-input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.4); /* Tạo hiệu ứng sáng xung quanh */
+            background-color: #f1f9ff;
+        }
+
+        /* Cải thiện biểu tượng tìm kiếm */
+        .input-group-text {
+            background-color: #007bff;
+            border: none;
+            color: white;
+            border-radius: 50px 0 0 50px;
+            padding: 10px 15px;
+            font-size: 18px;
+            transition: background-color 0.3s ease; /* Thêm hiệu ứng khi hover */
+        }
+
+            .input-group-text:hover {
+                background-color: #0056b3;
+            }
+
+        /* Tạo hiệu ứng cho nhóm input */
+        .input-group {
+            position: relative;
+            width: 100%;
+        }
+
+            /* Tạo hiệu ứng chuyển động nhẹ cho cả nhóm input khi người dùng tương tác */
+            .input-group:focus-within {
+                transform: scale(1.05); /* Phóng to nhẹ khi input được focus */
+                transition: transform 0.3s ease-in-out;
+            }
+
+    </style>
+</head>
+<body>
+    <div id="main" class="w-100">
+        <div id="navigation" class="bg-white position-fixed">
+            <nav class="nav d-flex align-items-center justify-content-around pt-4">
+                <div id="logo_brand">
+                    <a href="#">
+                        PhoneStore
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="25px">
+                            <path d="M320 0H64C28.8 0 0 28.8 0 64V448c0 35.2 28.8 64 64 64H320c35.2 0 64-28.8 64-64V64C384 28.8 355.2 0 320 0zM192 480c-26.5 0-48-21.5-48-48h96C240 458.5 218.5 480 192 480zM320 384H64V64H320V384z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="search-container">
+                    <form action="/search" method="get" class="d-flex justify-content-center align-items-center">
+                        <div class="input-group w-75">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control custom-input" placeholder="Tìm kiếm" name="query" aria-label="Tìm kiếm">
+                        </div>
+                    </form>
+
+                </div>
+
+                <button type="button" class="btn-singin border-0 bg-transparent" onclick="window.location.href='@Url.Action("Index", "Home")'">Trang chủ</button>
+
+                <!-- Dropdown Menu for Sản Phẩm -->
+                <div class="dropdown">
+                    <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                        Danh mục
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                        @foreach (var category in Model)
+                        {
+
+                            <a class="dropdown-item" href="@Url.Action("ChiTietDanhMuc", "Home", new { id = category.IdDanhmuc })">@category.Tendanhmuc</a>
+                        }
+                    </div>
+                </div>
+
+                <!-- Cart Icon -->
+                <a href="@Url.Action("Index", "Cart")" class="cart-icon">
+                    <i class="bi bi-cart-fill"></i>
+                </a>
+                <div>
+                    @if (ViewBag.UserName != null)
+                    {
+                        <span>
+                            Xin chào
+                            @if (!string.IsNullOrEmpty(ViewBag.UserName))
+                            {
+                                var lastName = ViewBag.UserName.ToString();
+                                var lastSpaceIndex = lastName.LastIndexOf(' ');
+                                if (lastSpaceIndex >= 0)
+                                {
+                                    lastName = lastName.Substring(lastSpaceIndex + 1);
+                                }
+                                @lastName  
+                            }
+                        </span>
+
+                        <!-- Nút Đăng Xuất -->
+                        <button type="button" class="btn-register border-0 bg-transparent ms-3" onclick="window.location.href='@Url.Action("Logout", "Home")';">Đăng Xuất</button>
+                    }
+                    else
+                    {
+                        <!-- Nút Đăng nhập -->
+                        <button type="button" class="btn-singin border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangNhap", "Home")';">Đăng Nhập</button>
+
+                        <!-- Nút Đăng ký -->
+                        <button type="button" class="btn-register border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangKy", "Home")';">Đăng Ký</button>
+                    }
+                </div>
+
+             
+            </nav>
+        </div>
+        <!-- Banner -->
+        <div class="demo-img d-flex w-100" style="margin-top:100px">
+            <div class="img-main w-100">
+                <img src="~/images/Banner_2.jpg" class="w-100 h-100" alt="Banner">
+            </div>
+        </div>
+
+        <div id="main" class="w-100">
+            @foreach (var category in Model)
+            {
+                <div class="all-item h-100" id="danhmuc-@category.IdDanhmuc">
+                    <h3 class="d-flex justify-content-center m-5">
+                        <span>@category.Tendanhmuc</span>
+                    </h3>
+                    <div id="container" class="d-grid h-100">
+                        @foreach (var product in category.Sanphams)
+                        {
+                            <a class="product-element text-decoration-none" href="@Url.Action("ChiTietSanPham", "Home", new { id = product.IdSanpham })" id="@product.IdSanpham">
+                                <div class="card text-center">
+                                    <img src="@Url.Content("~"+product.Hinhsanpham)" class="card-img-top" alt="@product.Tensanpham">
+                                    <div class="card-body">
+                                        <p class="card-text truncate"><b>@product.Tensanpham</b></p>
+                                        <p class="card-text">
+                                            <span style="color: red; font-weight: bold;">
+                                                @if (product.Giakhuyenmai < product.Giaban)
+                                                {
+                                                    @string.Format("{0:#,##0}", product.Giakhuyenmai)
+                                                }
+                                                else
+                                                {
+                                                    @string.Format("{0:#,##0}", product.Giaban)
+                                                }
+                                            </span>
+
+                                            @if (product.Giakhuyenmai != null && product.Giakhuyenmai < product.Giaban)
+                                            {
+                                                <span style="color: gray; text-decoration: line-through; margin-right: 10px;">
+                                                    @product.Giaban.ToString("#,##0")
+                                                </span>
+                                            }
+                                        </p>
+                                    </div>
+                                </div>
+                            </a>
+                        }
+                    </div>
+
+
+
+                </div>
+            }
+        </div>
+
+
+
+
+        <!-- Footer -->
+        <div id="footer">
+            <footer class="text-center bg-body-tertiary">
+                <div class="container pt-4">
+                    <section class="mb-4">
+                        <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-google"></i></a>
+                        <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-linkedin"></i></a>
+                        <a class="btn btn-link btn-floating btn-lg text-body m-1" href="#!" role="button"><i class="fab fa-github"></i></a>
+                    </section>
+                </div>
+                <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+                    © 2024 PhoneStore
+                </div>
+            </footer>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/2c6b4ea792.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/scripts.js"></script>
+</body>
+</html>
+

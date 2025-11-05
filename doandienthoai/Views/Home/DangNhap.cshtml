@@ -1,0 +1,139 @@
+﻿@{
+    ViewData["Title"] = "Đăng Nhập";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="~/css/login.css">
+</head>
+<body>
+    <!-- Header -->
+    <div id="navigation">
+        <div id="logo_brand">
+            <a href="/">
+                PhoneStore
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="25px">
+                    <path d="M320 0H64C28.8 0 0 28.8 0 64V448c0 35.2 28.8 64 64 64H320c35.2 0 64-28.8 64-64V64C384 28.8 355.2 0 320 0zM192 480c-26.5 0-48-21.5-48-48h96C240 458.5 218.5 480 192 480zM320 384H64V64H320V384z" />
+                </svg>
+            </a>
+        </div>
+        <div class="search-container">
+            <form action="/search" method="get">
+                <div class="search-box">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" placeholder="Tìm kiếm" name="query" class="search-input">
+                </div>
+            </form>
+        </div>
+        <button type="button" class="btn-singin" onclick="window.location.href='/'">Trang chủ</button>
+
+        <div class="dropdown">
+            <a class="btn btn-secondary dropdown-toggle" href="#" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                Danh mục
+            </a>
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                @if (Model != null)
+                {
+                    @foreach (var category in Model)
+                    {
+                        <a class="dropdown-item" href="@Url.Action("ChiTietDanhMuc", "Home", new { id = category.IdDanhmuc })">
+                            @category.Tendanhmuc
+                        </a>
+                    }
+                }
+                else
+                {
+                    <a class="dropdown-item">Không có danh mục nào</a>
+                }
+            </div>
+        </div>
+
+
+
+        <a href="@Url.Action("Thanhtoan", "Home")" class="cart-icon">
+            <i class="bi bi-cart-fill"></i>
+        </a>
+
+        <div>
+            @if (ViewBag.UserName != null)
+            {
+                <span>
+                    Xin chào
+                    @if (!string.IsNullOrEmpty(ViewBag.UserName))
+                    {
+                        var lastName = ViewBag.UserName.ToString();
+                        var lastSpaceIndex = lastName.LastIndexOf(' ');
+                        if (lastSpaceIndex >= 0)
+                        {
+                            lastName = lastName.Substring(lastSpaceIndex + 1);
+                        }
+                        @lastName
+                    }
+                </span>
+
+                <!-- Nút Đăng Xuất -->
+                <button type="button" class="btn-register border-0 bg-transparent ms-3" onclick="window.location.href='@Url.Action("Logout", "Home")';">Đăng Xuất</button>
+            }
+            else
+            {
+                <!-- Nút Đăng nhập -->
+                <button type="button" class="btn-singin border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangNhap", "Home")';">Đăng Nhập</button>
+
+                <!-- Nút Đăng ký -->
+                <button type="button" class="btn-register border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangKy", "Home")';">Đăng Ký</button>
+            }
+        </div>
+    </div>
+
+    
+    <div class="login-form">
+        <h3>Đăng Nhập</h3>
+        <form method="post" action="@Url.Action("DangNhap", "Home")">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Nhập email của bạn"  required>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Mật khẩu</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required>
+                <!-- Hiển thị lỗi dưới trường mật khẩu -->
+                @if (ViewData.ModelState.ContainsKey("password") && ViewData.ModelState["password"].Errors.Count > 0)
+                {
+                    <span class="text-danger">@ViewData.ModelState["password"].Errors[0].ErrorMessage</span>
+                }
+            </div>
+
+            <!-- Hiển thị lỗi chung nếu có thông tin đăng nhập không đúng -->
+            @if (ViewData.ModelState.ErrorCount > 0)
+            {
+                <div class="alert alert-danger">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@error.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            <button type="submit" class="btn btn-primary">Đăng Nhập</button>
+        </form>
+        <div class="form-footer">
+            <p>Chưa có tài khoản? <a href="/Home/Dangky">Đăng ký ngay</a></p>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/2c6b4ea792.js" crossorigin="anonymous"></script>
+
+</body>
+</html>

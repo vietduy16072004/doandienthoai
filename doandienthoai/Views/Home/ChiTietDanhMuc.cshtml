@@ -1,0 +1,493 @@
+﻿@model doandienthoai.Models.Danhmuc
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Danh Mục</title>
+    <link rel="stylesheet" href="~/css/chitietdanhmuc.css">
+    <link rel="stylesheet" href="~/css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://kit.fontawesome.com/2c6b4ea792.css" crossorigin="anonymous">
+
+
+    <style>
+        /* Navigation Bar */
+        #navigation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        /* Header Content */
+        .nav {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Logo */
+        #logo_brand {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            color: #000;
+        }
+
+            #logo_brand svg {
+                margin-left: 8px;
+                fill: #000;
+            }
+
+            #logo_brand a {
+                text-decoration: none;
+                color: inherit;
+                display: flex;
+                align-items: center;
+            }
+
+        /* Search Bar */
+        .search-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            background-color: #f5f6f7;
+            border-radius: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-icon {
+            margin-right: 10px;
+            color: #606770;
+            font-size: 18px;
+        }
+
+        .search-input {
+            border: none;
+            background: none;
+            width: 100%;
+            outline: none;
+            font-size: 16px;
+            color: #333;
+        }
+
+            .search-input::placeholder {
+                color: #606770;
+            }
+
+        /* Buttons */
+        .btn-singin, .btn-register, .btn-secondary.dropdown-toggle {
+            background-color: transparent;
+            border: none;
+            color: #000;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+            .btn-singin:hover, .btn-register:hover, .btn-secondary.dropdown-toggle:hover {
+                transform: translateY(-2px);
+            }
+
+        /* Cart Icon */
+        .cart-icon {
+            font-size: 24px;
+            color: #333;
+            text-decoration: none;
+            margin-left: 15px;
+            transition: color 0.3s ease;
+        }
+
+            .cart-icon:hover {
+                color: #007bff;
+            }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            min-width: 200px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+        }
+
+            .dropdown-menu .dropdown-item {
+                padding: 10px 20px;
+                color: #333;
+                text-decoration: none;
+                font-size: 14px;
+                transition: background-color 0.3s ease;
+            }
+
+                .dropdown-menu .dropdown-item:hover {
+                    background-color: #f0f0f0;
+                    color: #000;
+                }
+
+        .d-none {
+            display: none;
+        }
+
+        #priceRangeFilter {
+            display: block !important; /* Đảm bảo rằng phần tử này luôn hiển thị */
+        }
+        /* Ẩn bộ lọc giá theo mặc định */
+        .price-filter {
+            display: none;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 250px;
+            margin-left:300px;
+        }
+
+        /* Hiển thị khung quanh giá trị */
+        .price-range-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #priceRange {
+            width: 80%; /* Điều chỉnh chiều rộng của thanh trượt */
+            margin-bottom: 10px;
+        }
+
+        /* Khung giá trị */
+        .price-value-box {
+            padding: 5px;
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 200px;
+            text-align: center;
+        }
+
+        /* Điều chỉnh hiển thị nút Áp dụng */
+        #applyPriceFilter, #closePriceFilter {
+            margin-top: 10px;
+            margin-left:20px;
+        }
+
+        /* Khi nút "Giá" được nhấn, hiển thị bộ lọc */
+        #priceRangeFilter {
+            visibility: visible; /* Hiển thị bộ lọc */
+        }
+
+        #filter-options{
+            margin-top:100px;
+        }
+
+
+
+        .memory-filter {
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn {
+            margin-top: 10px;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Căn giữa các nút */
+            gap: 15px; /* Khoảng cách giữa các nút */
+            margin-top: 20px; /* Khoảng cách từ trên xuống giữa các bộ lọc */
+        }
+
+            /* Cải thiện khoảng cách bên trong các nút (padding) */
+            .filter-options .btn {
+                padding: 8px 15px; /* Điều chỉnh padding để nút có kích thước đẹp hơn */
+            }
+
+
+        /* CSS chung cho cả bộ lọc */
+        #filterContainer {
+            display: flex;
+            justify-content: space-between;
+            margin-right:20px;
+        }
+
+        /* Bộ lọc Giá */
+        #priceRangeFilter {
+            width: 260px; /* Giảm chiều ngang xuống 45% */
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            height:200px;
+        }
+
+        /* Bộ lọc Bộ nhớ trong */
+        #memoryRangeFilter {
+            width: 10%; 
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            margin-left:180px;
+        }
+
+        #ramRangeFilter {
+            width: 10%; 
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            margin-right: 360px;
+            visibility: hidden; 
+        }
+        /* Tùy chỉnh lại chiều rộng các input range */
+        .form-range {
+            width: 100%; 
+        }
+
+        /* Các button bộ nhớ trong */
+        .memory-options button {
+            width: 100%; 
+        }
+
+        .ram-options button {
+            width: 100%;
+        }
+        /* Thêm một số tùy chỉnh cho các giá trị hiển thị */
+        .price-value-box {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 10px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div id="main" class="w-100" style=" margin-top: 80px; ">
+        <!-- Navigation -->
+        <div id="navigation" class="bg-white position-fixed" style="margin-bottom:1600px;">
+            <nav class="nav d-flex align-items-center justify-content-around pt-4">
+                <div id="logo_brand">
+                    <a href="#">
+                        PhoneStore
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="25px">
+                            <path d="M320 0H64C28.8 0 0 28.8 0 64V448c0 35.2 28.8 64 64 64H320c35.2 0 64-28.8 64-64V64C384 28.8 355.2 0 320 0zM192 480c-26.5 0-48-21.5-48-48h96C240 458.5 218.5 480 192 480zM320 384H64V64H320V384z" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="search-container">
+                    <form action="/search" method="get">
+                        <div class="search-box">
+                            <span class="search-icon">&#128269;</span>
+                            <input type="text" placeholder="Tìm kiếm" name="query" class="search-input">
+                        </div>
+                    </form>
+                </div>
+                <button type="button" class="btn-singin border-0 bg-transparent" onclick="window.location.href='@Url.Action("Index", "Home")'">Trang chủ</button>
+
+                <!-- Dropdown Menu for Sản Phẩm -->
+                <div class="dropdown">
+                    <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                        Danh mục
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                        @if (ViewData["Danhmucs"] is IEnumerable<doandienthoai.Models.Danhmuc> danhMucs && danhMucs.Any())
+                        {
+                            @foreach (var category in danhMucs)
+                            {
+                                <a class="dropdown-item" href="@Url.Action("ChiTietDanhMuc", "Home", new { id = category.IdDanhmuc })">@category.Tendanhmuc</a>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <!-- Cart Icon -->
+                <a href="@Url.Action("Thanhtoan", "Home")" class="cart-icon">
+                    <i class="bi bi-cart-fill"></i>
+                </a>
+                <div>
+                    @if (ViewBag.UserName != null)
+                    {
+                        <span>
+                            Xin chào
+                            @if (!string.IsNullOrEmpty(ViewBag.UserName))
+                            {
+                                var lastName = ViewBag.UserName.ToString();
+                                var lastSpaceIndex = lastName.LastIndexOf(' ');
+                                if (lastSpaceIndex >= 0)
+                                {
+                                    lastName = lastName.Substring(lastSpaceIndex + 1);
+                                }
+                                @lastName
+                            }
+                        </span>
+
+                        <!-- Nút Đăng Xuất -->
+                        <button type="button" class="btn-register border-0 bg-transparent ms-3" onclick="window.location.href='@Url.Action("Logout", "Home")';">Đăng Xuất</button>
+                    }
+                    else
+                    {
+                        <!-- Nút Đăng nhập -->
+                        <button type="button" class="btn-singin border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangNhap", "Home")';">Đăng Nhập</button>
+
+                        <!-- Nút Đăng ký -->
+                        <button type="button" class="btn-register border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangKy", "Home")';">Đăng Ký</button>
+                    }
+                </div>
+            </nav>
+        </div>
+
+        <div class="all-item h-100 mt-5" style="margin-top:100px;">
+            <input type="hidden" id="categoryId" value="@Model.IdDanhmuc" /> <!-- Hidden input để lấy ID danh mục -->
+            <!-- Bộ lọc -->
+            <div class="filter-options d-flex flex-wrap justify-content-center gap-2">
+                <button class="btn btn-outline-secondary" id="priceFilterButton">
+                    <i class="fas fa-dollar-sign"></i> Giá
+                </button>
+
+                <!-- Nút sắp xếp giá -->
+                <button class="btn btn-outline-secondary" id="sortPriceHighToLow">
+                    <i class="fas fa-sort-amount-up-alt"></i> Giá Cao - Thấp
+                </button>
+                <button class="btn btn-outline-secondary" id="sortPriceLowToHigh">
+                    <i class="fas fa-sort-amount-down-alt"></i> Giá Thấp - Cao
+                </button>
+
+                <!-- Bộ lọc Bộ nhớ trong -->
+                <button class="btn btn-outline-secondary" id="memoryFilterButton">
+                    Bộ nhớ trong <i class="fas fa-chevron-down"></i>
+                </button>
+
+                <!-- Bộ lọc RAM -->
+                <button class="btn btn-outline-secondary" id="ramFilterButton">
+                    Dung lượng RAM <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <!-- Bộ lọc chi tiết (ẩn theo mặc định) -->
+            <div id="filterContainer" class="filter-container">
+                <!-- Bộ lọc Giá -->
+                <div id="priceRangeFilter" class="price-filter" style="visibility: hidden;">
+                    <label for="priceRange">Chọn khoảng giá:</label>
+                    <div class="price-range-container">
+                        <input type="range" id="minPrice" min="0" max="100000000" step="500000" value="0" class="form-range">
+                        <input type="range" id="maxPrice" min="0" max="100000000" step="500000" value="100000000" class="form-range">
+                        <div class="price-value-box">
+                            <span id="minPriceValue">0</span> - <span id="maxPriceValue">100000000</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-secondary" id="applyPriceFilter">Áp dụng</button>
+                    <button class="btn btn-outline-secondary" id="closePriceFilter">Đóng</button>
+                </div>
+
+                <!-- Bộ lọc Bộ nhớ trong -->
+                <div id="memoryRangeFilter" class="memory-filter" style="visibility: hidden;">
+                    <div class="memory-options">
+                        <button class="btn btn-outline-secondary memory-option" data-memory="64">64GB</button>
+                        <button class="btn btn-outline-secondary memory-option" data-memory="128">128GB</button>
+                        <button class="btn btn-outline-secondary memory-option" data-memory="256">256GB</button>
+                        <button class="btn btn-outline-secondary memory-option" data-memory="512">512GB</button>
+                    </div>
+                </div>
+
+                <!-- Bộ lọc Dung lượng RAM -->
+                <div id="ramRangeFilter" class="ram-filter" style="visibility: hidden;">
+                    <div class="ram-options">
+                        <button class="btn btn-outline-secondary ram-option" data-ram="4">4GB</button>
+                        <button class="btn btn-outline-secondary ram-option" data-ram="8">8GB</button>
+                        <button class="btn btn-outline-secondary ram-option" data-ram="16">16GB</button>
+                        <button class="btn btn-outline-secondary ram-option" data-ram="32">32GB</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+            <!-- Hiển thị sản phẩm -->
+            <div id="container" class="d-grid h-100">
+                @if (Model?.Sanphams != null && Model.Sanphams.Any())
+                {
+                    @foreach (var product in Model.Sanphams)
+                    {
+                        <a class="product-element text-decoration-none" href="@Url.Action("ChiTietSanPham", "Home", new { id = product.IdSanpham })" id="@product.IdSanpham">
+                            <div class="card text-center">
+                                <img src="@Url.Content(product.Hinhsanpham)" class="card-img-top" alt="@product.Tensanpham">
+                                <div class="card-body">
+                                    <p class="card-text truncate"><b>@product.Tensanpham</b></p>
+                                    <p class="card-text">
+                                        <!-- Hiển thị giá khuyến mãi chính, nếu không có thì hiển thị giá bán -->
+                                        <span style="color: red; font-weight: bold;">
+                                            @if (product.Giakhuyenmai.HasValue && product.Giakhuyenmai < product.Giaban)
+                                            {
+                                                @product.Giakhuyenmai.Value.ToString("#,##0")
+                                            }
+                                            else
+                                            {
+                                                @product.Giaban.ToString("#,##0")
+                                            }
+                                        </span>
+
+                                        <!-- Hiển thị giá gốc nếu có khuyến mãi -->
+                                        @if (product.Giakhuyenmai.HasValue && product.Giakhuyenmai < product.Giaban)
+                                        {
+                                            <span style="color: gray; text-decoration: line-through; margin-right: 10px;">
+                                                @product.Giaban.ToString("#,##0")
+                                            </span>
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                }
+                else
+                {
+                    <p>Không có sản phẩm nào trong danh mục này.</p>
+                }
+            </div>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/2c6b4ea792.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/Danhmuc.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+﻿
+/* Căn chỉnh thanh lọc */
+.filter-options, .sort-options {
+    padding: 10px 0;
+}
+
+    .filter-options .btn, .sort-options .btn {
+        padding: 8px 15px;
+        border-radius: 20px;
+        border-color: #ddd;
+        color: #333;
+        font-weight: 500;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+        .filter-options .btn i, .sort-options .btn i {
+            margin-right: 5px;
+        }
+
+        .filter-options .btn:hover, .sort-options .btn:hover {
+            background-color: #e2e6ea;
+            color: #212529;
+        }
+
+    .sort-options .btn-outline-danger {
+        color: #dc3545;
+        border-color: #dc3545;
+    }
+
+        .sort-options .btn-outline-danger:hover {
+            background-color: #f8d7da;
+            color: #dc3545;
+        }
+
+
+/* Tùy chỉnh khoảng cách và căn chỉnh cho màn hình nhỏ hơn */
+@media (max-width: 768px) {
+    .criteria-options {
+        gap: 5px;
+        padding: 5px 0;
+    }
+
+    .criteria-options .btn-outline-secondary {
+        padding: 6px 15px;
+        font-size: 14px;
+    }
+}
+
+/* Thẻ Sản phẩm */
+.product-element {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    width: 100%;
+}
+
+    .card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+.card-img-top {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    padding: 10px;
+    background-color: #fff;
+}
+
+.card-body {
+    padding: 15px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.card-text {
+    margin: 10px 0;
+    font-size: 16px;
+    color: #555;
+    text-decoration: none !important;
+}
+
+    .card-text a {
+        color: black;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .card-text.price {
+        margin: 10px 0;
+        font-size: 16px;
+        color: #555;
+        text-decoration: none;
+    }
+
+        .card-text.price a {
+            color: orange;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+/* Footer */
+#footer {
+    text-align: center;
+    background-color: #f1f1f1;
+    padding: 20px 0;
+    margin-top: 50px;
+    font-size: 14px;
+    color: #666;
+}
+
+    #footer .btn-link {
+        color: #666;
+        margin: 0 5px;
+        font-size: 20px;
+    }
+
+/* Form Modal */
+.form-container {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.form {
+    width: 500px;
+    text-align: center;
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #eee;
+}
+
+    .form label, .form input {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+.truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#priceRangeFilter {
+    display: block !important; 
+}
+.swiper {
+    width: 100%;
+    height: 100%;
+}
+.d-none {
+    display: none;
+}
+
+.swiper-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin: 10px;
+    width: 50px;
+    height: 380px;
+    transition: transform 0.3s ease;
+    background-color: #fff;
+}
+
+    .swiper-slide:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .swiper-slide .img img {
+        width: 80%;
+        object-fit: contain;
+    }
+
+    .swiper-slide .card-text {
+        font-size: 18px;
+        color: #333;
+        margin: 10px 0;
+    }
+
+        .swiper-slide .card-text.price {
+            color: orange;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+/* Responsive Adjustments */
+@media only screen and (max-width: 768px) {
+    #navigation {
+        flex-direction: column;
+        height: auto;
+        padding: 10px 20px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-container {
+        flex-grow: 1;
+        max-width: 500px;
+        margin: 0 20px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-link {
+        margin: 5px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .search-input {
+        width: 150px;
+        width: 150px;
+    }
+
+    .search-container {
+        padding: 0 10px;
+    }
+}
+
+
+
+

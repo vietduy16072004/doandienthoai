@@ -1,0 +1,160 @@
+﻿@using doandienthoai.Models
+@model doandienthoai.Models.SanphamModel
+
+@*@{
+    ViewData["Title"] = "formThemHH";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}*@
+
+@{
+    QLBanDienThoaiContext db = new QLBanDienThoaiContext();
+    SelectList DMSP = new SelectList(db.Danhmucs.ToList(), "IdDanhmuc", "IdDanhmuc");
+}
+
+<h3>Thêm sản phẩm</h3>
+<hr />
+<div>
+    <a asp-action="Index">Quay lại</a>
+</div>
+<hr />
+<form asp-action="ThemSP" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class=" form-group">
+        <label asp-for="Hinhsanpham" class="control-label"></label>
+
+        @*<input type='file' id="upload" onchange="fileImage" />
+        <img id="img" src="#" alt="your image" />*@
+
+        <input asp-for="Hinhsanpham" type="file" accept="image/*">
+        @* hoặc *@
+        @*@Html.TextBox("Hinh", "", new { type = "file", accept = "image/*" })*@
+
+        <img id="preview" src="#" width="150" height="100" class="hidden" />
+        <br />
+    </div>
+
+    <hr />
+    <div>
+        <h5>Thông tin sản phẩm</h5>
+    </div>
+    <hr />
+    <div class="row">
+        <div class="col-md-12">
+            @*    <div class="mb-3">
+                <label asp-for="Hinhsanpham"></label>
+                <input asp-for="Hinhsanpham" type="file" class="form-control" />
+                <span asp-validation-for="Hinhsanpham" class="text-danger"></span>
+            </div> *@
+            <div class="form-group">
+                <label asp-for="Tensanpham" class="form-label"></label>
+                <input asp-for="Tensanpham" class="form-control" />
+                <span asp-validation-for="Tensanpham" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Giaban" class="form-label"></label>
+                <input asp-for="Giaban" class="form-control" />
+                <span asp-validation-for="Giaban" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Giakhuyenmai" class="form-label"></label>
+                <input asp-for="Giakhuyenmai" class="form-control" />
+                <span asp-validation-for="Giakhuyenmai" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Soluong" class="form-label"></label>
+                <input asp-for="Soluong" class="form-control" />
+                <span asp-validation-for="Soluong" class="text-danger"></span>
+            </div>
+            @*  <div class="mb-3">
+                <label asp-for="IdDanhmuc" class="form-label"></label>
+                <select asp-for="IdDanhmuc" asp-items="@DMSP" class="form-control"></select>
+            </div> *@
+            @* Thêm các thuộc tính mới *@
+            <div class="form-group">
+                <label asp-for="Manhinh" class="form-label"></label>
+                <input asp-for="Manhinh" class="form-control" />
+                <span asp-validation-for="Manhinh" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Hedieuhanh" class="form-label"></label>
+                <input asp-for="Hedieuhanh" class="form-control" />
+                <span asp-validation-for="Hedieuhanh" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Cameratruoc" class="form-label"></label>
+                <input asp-for="Cameratruoc" class="form-control" />
+                <span asp-validation-for="Cameratruoc" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Camerasau" class="form-label"></label>
+                <input asp-for="Camerasau" class="form-control" />
+                <span asp-validation-for="Camerasau" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Ram" class="form-label"></label>
+                <input asp-for="Ram" class="form-control" />
+                <span asp-validation-for="Ram" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Bonhotrong" class="form-label"></label>
+                <input asp-for="Bonhotrong" class="form-control" />
+                <span asp-validation-for="Bonhotrong" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Dungluongpin" class="form-label"></label>
+                <input asp-for="Dungluongpin" class="form-control" />
+                <span asp-validation-for="Dungluongpin" class="text-danger"></span>
+            </div>
+
+        </div>
+    </div>
+    <table>
+        <tr>
+            <th style="width:200px">Mã danh mục sản phẩm: </th>
+            <td rowspan="2" id="xemDMSP"></td>
+        </tr>
+        <tr>
+            <td><select asp-items="@DMSP" asp-for="IdDanhmuc" onchange="xemdanhmuc_change()" class="form-control"></select></td>
+        </tr>
+    </table>
+
+    <div class="form-group mt-3">
+        <input type="submit" class="btn btn-primary" value="Save" /><br /><br />
+    </div>
+</form>
+
+<script type="text/javascript">
+    function xemdanhmuc_change()
+    {
+        const madanhmuc = document.getElementById("IdDanhmuc").value;
+
+        // Create an XMLHttpRequest object
+        const xhttp = new XMLHttpRequest();
+
+        // Define a callback function
+        xhttp.onload = function () {
+            // Here you can use the Data
+            // //nhan gia tri tra ve
+            document.getElementById("xemDMSP").innerHTML = xhttp.responseText;
+        }
+
+        // Send a request
+        const strUrl = "/sanpham/xemDMSP/" + madanhmuc;
+        xhttp.open("GET", strUrl);
+        xhttp.send();
+    }
+
+
+    Hinhsanpham.onchange = evt => {
+        const [file] = Hinhsanpham.files
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            $("#preview").removeClass("hidden");
+        }
+    }
+
+
+</script>

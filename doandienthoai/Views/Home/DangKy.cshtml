@@ -1,0 +1,165 @@
+﻿@{
+    ViewData["Title"] = "Đăng Ký";
+}
+@model doandienthoai.Models.DangKyViewModel
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="~/css/Dangky.css">
+
+</head>
+<body>
+    <div id="navigation" class="bg-white position-fixed">
+        <nav class="nav d-flex align-items-center justify-content-around pt-4">
+            <div id="logo_brand">
+                <a href="#">
+                    PhoneStore
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="25px">
+                        <path d="M320 0H64C28.8 0 0 28.8 0 64V448c0 35.2 28.8 64 64 64H320c35.2 0 64-28.8 64-64V64C384 28.8 355.2 0 320 0zM192 480c-26.5 0-48-21.5-48-48h96C240 458.5 218.5 480 192 480zM320 384H64V64H320V384z" />
+                    </svg>
+                </a>
+            </div>
+            <div class="search-container">
+                <form action="/search" method="get">
+                    <div class="search-box">
+                        <span class="search-icon">&#128269;</span>
+                        <input type="text" placeholder="Tìm kiếm" name="query" class="search-input">
+                    </div>
+                </form>
+            </div>
+            <button type="button" class="btn-singin border-0 bg-transparent" onclick="window.location.href='@Url.Action("Index", "Home")'">Trang chủ</button>
+
+            <!-- Dropdown Menu for Sản Phẩm -->
+            <div class="dropdown">
+                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                    Danh mục
+                </a>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                    @if (ViewBag.Danhmucs != null)
+                    {
+                        foreach (var category in ViewBag.Danhmucs)
+                        {
+                            <li>@category.Tendanhmuc</li>
+                        }
+                    }
+                    else
+                    {
+                        <li>Không có danh mục nào.</li>
+                    }
+                </div>
+            </div>
+
+            <!-- Cart Icon -->
+            <a href="@Url.Action("Thanhtoan", "Home")" class="cart-icon">
+                <i class="bi bi-cart-fill"></i>
+            </a>
+
+            <div>
+                @if (ViewBag.UserName != null)
+                {
+                    <span>
+                        Xin chào
+                        @if (!string.IsNullOrEmpty(ViewBag.UserName))
+                        {
+                            var lastName = ViewBag.UserName.ToString();
+                            var lastSpaceIndex = lastName.LastIndexOf(' ');
+                            if (lastSpaceIndex >= 0)
+                            {
+                                lastName = lastName.Substring(lastSpaceIndex + 1);
+                            }
+                            @lastName
+                        }
+                    </span>
+
+                    <!-- Nút Đăng Xuất -->
+                    <button type="button" class="btn-register border-0 bg-transparent ms-3" onclick="window.location.href='@Url.Action("Logout", "Home")';">Đăng Xuất</button>
+                }
+                else
+                {
+                    <!-- Nút Đăng nhập -->
+                    <button type="button" class="btn-singin border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangNhap", "Home")';">Đăng Nhập</button>
+
+                    <!-- Nút Đăng ký -->
+                    <button type="button" class="btn-register border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangKy", "Home")';">Đăng Ký</button>
+                }
+            </div>
+        </nav>
+    </div>
+
+    <!-- Form Đăng Ký -->
+    <div class="register-form-container">
+        <h3>Tạo Tài Khoản</h3>
+        <form method="post" action="@Url.Action("DangKy", "Home")">
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.ErrorMessage
+                </div>
+            }
+
+            <div class="form-row">
+                <!-- Họ Tên -->
+                <div class="mb-3">
+                    <label for="Hoten">Họ tên</label>
+                    <input type="text" class="form-control" id="Hoten" name="Hoten" required />
+                </div>
+
+                <!-- Số điện thoại -->
+                <div class="mb-3">
+                    <label for="Sodienthoai">Số điện thoại</label>
+                    <input type="text" class="form-control" id="Sodienthoai" name="Sodienthoai" required />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="Email">Email</label>
+                    <input type="email" class="form-control" id="Email" name="Email" required />
+                </div>
+
+                <!-- Địa chỉ -->
+                <div class="mb-3">
+                    <label for="Diachi">Địa chỉ</label>
+                    <input type="text" class="form-control" id="Diachi" name="Diachi" required />
+                </div>
+            </div>
+
+            <!-- Mật khẩu -->
+            <div class="mb-3">
+                <label for="Password">Mật khẩu</label>
+                <input type="password" class="form-control" id="Password" name="Password" required />
+            </div>
+
+            <!-- Xác nhận mật khẩu -->
+            <div class="mb-3">
+                <label for="ConfirmPassword">Xác nhận mật khẩu</label>
+                <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword" required />
+            </div>
+
+            <!-- Nút Đăng Ký -->
+            <button type="submit" class="btn btn-primary">Đăng Ký</button>
+        </form>
+
+
+
+
+        <!-- Footer -->
+        <div class="form-footer">
+            <p>Đã có tài khoản? <a href="/Home/DangNhap">Đăng nhập</a></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/2c6b4ea792.js" crossorigin="anonymous"></script>
+</body>
+</html>

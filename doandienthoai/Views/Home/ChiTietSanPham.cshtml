@@ -1,0 +1,412 @@
+﻿@model doandienthoai.Models.ChiTietSanPhamViewModel
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản phẩm</title>
+    <link rel="stylesheet" href="~/css/Chitietsanpham.css">
+    <link rel="stylesheet" href="~/css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://kit.fontawesome.com/2c6b4ea792.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css">
+
+    <style>
+        /* Thay đổi màu nền và hiệu ứng khi hover */
+        .buy-now-btn:hover {
+            background-color: #ff6f61 !important; /* Màu cam nhạt */
+            border-color: #ff6f61 !important; /* Viền cam */
+            color: white !important; /* Màu chữ trắng */
+        }
+        /* nút giỏ hàng */
+        .add-to-cart-btn:hover {
+            background-color: greenyellow !important; /* Màu xanh dương nhạt */
+            color: black !important; /* Màu chữ trắng */
+            border-color: #007bff !important; /* Màu viền */
+        }
+   
+
+    </style>
+
+
+</head>
+<body>
+    <!-- Header -->
+    <div id="header" class="w-100 fixed-top">
+        <div id="navigation" class="bg-white">
+            <nav class="nav d-flex align-items-center justify-content-around">
+                <!-- Logo -->
+                <div id="logo_brand">
+                    <a href="/">
+                        PhoneStore
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="25px">
+                            <path d="M320 0H64C28.8 0 0 28.8 0 64V448c0 35.2 28.8 64 64 64H320c35.2 0 64-28.8 64-64V64C384 28.8 355.2 0 320 0zM192 480c-26.5 0-48-21.5-48-48h96C240 458.5 218.5 480 192 480zM320 384H64V64H320V384z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <form action="/search" method="get">
+                        <div class="search-box">
+                            <span class="search-icon">&#128269;</span>
+                            <input type="text" placeholder="Tìm kiếm sản phẩm" name="query" class="search-input">
+                        </div>
+                    </form>
+                </div>
+
+                <button type="button" class="btn-singin border-0 bg-transparent" onclick="window.location.href='@Url.Action("Index", "Home")'">Trang chủ</button>
+
+                <!-- Dropdown Menu for Sản Phẩm -->
+                <div class="dropdown">
+                    <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                        Danh mục
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                        @foreach (var category in Model.Danhmucs)
+                        {
+
+                            <a class="dropdown-item" href="@Url.Action("ChiTietDanhMuc", "Home", new { id = category.IdDanhmuc })">@category.Tendanhmuc</a>
+                        }
+                    </div>
+                </div>
+
+                <!-- Cart Icon -->
+                <a href="@Url.Action("Index", "Cart")" class="cart-icon">
+                    <i class="bi bi-cart-fill"></i>
+                </a>
+                <div>
+                    @if (ViewBag.UserName != null)
+                    {
+                        <span>
+                            Xin chào
+                            @if (!string.IsNullOrEmpty(ViewBag.UserName))
+                            {
+                                var lastName = ViewBag.UserName.ToString();
+                                var lastSpaceIndex = lastName.LastIndexOf(' ');
+                                if (lastSpaceIndex >= 0)
+                                {
+                                    lastName = lastName.Substring(lastSpaceIndex + 1);
+                                }
+                                @lastName
+                            }
+                        </span>
+
+                        <!-- Nút Đăng Xuất -->
+                        <button type="button" class="btn-register border-0 bg-transparent ms-3" onclick="window.location.href='@Url.Action("Logout", "Home")';">Đăng Xuất</button>
+                    }
+                    else
+                    {
+                        <!-- Nút Đăng nhập -->
+                        <button type="button" class="btn-singin border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangNhap", "Home")';">Đăng Nhập</button>
+
+                        <!-- Nút Đăng ký -->
+                        <button type="button" class="btn-register border-0 bg-transparent" onclick="window.location.href='@Url.Action("DangKy", "Home")';">Đăng Ký</button>
+                    }
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <div class="product-details-page container" style="  margin-top: 100px; ">
+        <div class="row">
+            <div class="col-md-6">
+                <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        @for (int i = 0; i < Model.HinhAnh.Count; i++)
+                        {
+                            <div class="carousel-item @(i == 0 ? "active" : "")">
+                                <img src="@Url.Content("~/" + Model.HinhAnh[i].Hinhchitiet)" alt="Hình chi tiết" class="d-block w-100 main-product-image" />
+                            </div>
+                        }
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+                <div class="additional-images mt-3 d-flex overflow-auto">
+                    @for (int i = 0; i < Model.HinhAnh.Count; i++)
+                    {
+                        <img src="@Url.Content("~/" + Model.HinhAnh[i].Hinhchitiet)"
+                             alt="Hình chi tiết"
+                             class="thumbnail-image @(i == 0 ? "active" : "")"
+                             data-bs-target="#productCarousel"
+                             data-bs-slide-to="@i" />
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="product-info">
+                    <h1>@Model.SanPham.Tensanpham</h1>
+                    <div class="price-section">
+                        <!-- Hiển thị giá khuyến mãi chính, nếu không có thì hiển thị giá bán -->
+                        <span style="color: red; font-weight: bold;">
+                            @if (Model.SanPham.Giakhuyenmai.HasValue && Model.SanPham.Giakhuyenmai < Model.SanPham.Giaban)
+                            {
+                                @Model.SanPham.Giakhuyenmai.Value.ToString("#,##0")
+                            }
+                            else
+                            {
+                                @Model.SanPham.Giaban.ToString("#,##0")
+                            }
+                        </span>
+
+                        <!-- Hiển thị giá gốc nếu có khuyến mãi -->
+                        @if (Model.SanPham.Giakhuyenmai.HasValue && Model.SanPham.Giakhuyenmai < Model.SanPham.Giaban)
+                        {
+                            <span style="color: gray; text-decoration: line-through; margin-right: 10px;">
+                                @Model.SanPham.Giaban.ToString("#,##0")
+                            </span>
+                        }
+                    </div>
+
+                    <!-- Bảng Thông Số Kỹ Thuật -->
+                    <div class="product-specs mt-4">
+                        <h4>Thông số kỹ thuật</h4>
+                        <table class="table table-bordered product-specs-table">
+                            <tbody>
+                                <tr>
+                                    <th>Kích thước màn hình</th>
+                                    <td>@Model.ThongTinChiTiet?.Manhinh</td>
+                                </tr>
+                                <tr>
+                                    <th>Hệ điều hành</th>
+                                    <td>@Model.ThongTinChiTiet?.Hedieuhanh</td>
+                                </tr>
+                                <tr>
+                                    <th>Camera trước</th>
+                                    <td>@Model.ThongTinChiTiet?.Cameratruoc</td>
+                                </tr>
+                                <tr>
+                                    <th>Camera sau</th>
+                                    <td>@Model.ThongTinChiTiet?.Camerasau</td>
+                                </tr>
+                                <tr>
+                                    <th>RAM</th>
+                                    <td>@Model.ThongTinChiTiet?.Ram</td>
+                                </tr>
+                                <tr>
+                                    <th>Bộ nhớ trong</th>
+                                    <td>@Model.ThongTinChiTiet?.Bonhotrong</td>
+                                </tr>
+                                <tr>
+                                    <th>Dung lượng pin</th>
+                                    <td>@Model.ThongTinChiTiet?.Dungluongpin</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="purchase-options mt-3 border p-3 rounded">
+                        <!-- Dòng 1: Ô số lượng -->
+                        <div class="d-flex justify-content-start align-items-center mb-3">
+                            <label class="font-weight-bold mb-0 me-2" for="txtSoluong">Số lượng: </label>
+                            <!-- Sửa lại chiều rộng của ô nhập số lượng -->
+                            <input class="form-control" type="number" value="1" name="txtSoluong" id="txtSoluong" min="1" style="width: 80px;" />
+                        </div>
+
+                        <!-- Dòng 2: 2 nút Mua ngay và Thêm vào giỏ hàng -->
+                        <div class="d-flex justify-content-between">
+                           
+                            <div class="d-flex flex-wrap gap-3">
+                                <!-- Form Mua Ngay -->
+                                <form action="@Url.Action("MuaNgay", "Thanhtoan")" method="post" id="buyNowForm">
+                                    <input type="hidden" name="Masp" value="@Model.SanPham.IdSanpham" />
+                                    <input type="hidden" name="Tensp" value="@Model.SanPham.Tensanpham" />
+                                    <input type="hidden" name="Hinh" value="@Model.SanPham.Hinhsanpham" />
+                                    <input type="hidden" name="SoLuong" id="soLuongInput" value="1" />
+                                    <input type="hidden" name="DonGia" value="@(Model.SanPham.Giakhuyenmai.HasValue ? Model.SanPham.Giakhuyenmai.Value : Model.SanPham.Giaban)" />
+
+                                    <button class="btn btn-primary btn-lg buy-now-btn d-flex align-items-center shadow-sm rounded-pill" type="submit">
+                                        <i class="bi bi-cart-plus me-2"></i>
+                                        Mua ngay
+                                    </button>
+                                </form>
+
+                                <!-- Nút Thêm vào Giỏ hàng -->
+                                <button class="btn btn-outline-secondary btn-lg add-to-cart-btn d-flex align-items-center shadow-sm rounded-pill">
+                                    <i class="bi bi-bag-plus-fill me-2"></i>
+                                    Thêm vào giỏ hàng
+                                </button>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Các sản phẩm cùng danh mục -->
+    <div class="all-item h-100">
+        <h3 class="d-flex justify-content-center m-5">
+            <span>Các sản phẩm tương tự</span>
+        </h3>
+        <div id="container" class="d-grid h-100">
+            @if (Model?.Sanphams != null)
+            {
+                @foreach (var product in Model.Sanphams)
+                {
+                    <a class="product-element text-decoration-none" href="@Url.Action("ChiTietSanPham", "Home", new { id = product.IdSanpham })" id="@product.IdSanpham">
+                        <div class="card text-center">
+                            <img src="@Url.Content(product.Hinhsanpham)" class="card-img-top" alt="@product.Tensanpham">
+                            <div class="card-body">
+                                <p class="card-text truncate"><b>@product.Tensanpham</b></p>
+                                <p class="card-text">
+                                    <!-- Hiển thị giá khuyến mãi chính, nếu không có thì hiển thị giá bán -->
+                                    <span style="color: red; font-weight: bold;">
+                                        @if (product.Giakhuyenmai.HasValue && product.Giakhuyenmai < product.Giaban)
+                                        {
+                                            @product.Giakhuyenmai.Value.ToString("#,##0")
+                                        }
+                                        else
+                                        {
+                                            @product.Giaban.ToString("#,##0")
+                                        }
+                                    </span>
+
+                                    <!-- Hiển thị giá gốc nếu có khuyến mãi -->
+                                    @if (product.Giakhuyenmai.HasValue && product.Giakhuyenmai < product.Giaban)
+                                    {
+                                        <span style="color: gray; text-decoration: line-through; margin-right: 10px;">
+                                            @product.Giaban.ToString("#,##0")
+                                        </span>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                }
+            }
+        </div>
+    </div>
+    <script>
+        // Hàm kiểm tra đăng nhập và thực hiện hành động
+        function checkLoginAndProceed(action) {
+            var userLoggedIn = '@ViewBag.UserName'; // Kiểm tra trạng thái đăng nhập từ ViewBag
+
+            if (!userLoggedIn) {
+                // Nếu chưa đăng nhập, thông báo và chuyển hướng đến trang đăng nhập
+                alert('Bạn hãy đăng nhập để mua hàng!');
+                window.location.href = '@Url.Action("DangNhap", "Home")'; // Chuyển đến trang đăng nhập
+            } else {
+                // Nếu đã đăng nhập, thực hiện hành động
+                action();
+            }
+        }
+
+        // Gắn sự kiện cho tất cả các nút có lớp 'buy-now-btn'
+        document.querySelectorAll('.buy-now-btn').forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                checkLoginAndProceed(function () {
+                    // Lấy số lượng và ID sản phẩm
+                    var quantity = document.getElementById("txtSoluong").value;
+                    var productId = @Model.SanPham.IdSanpham; // Lấy ID sản phẩm từ model
+
+                    // Chuyển đến trang thanh toán với thông tin sản phẩm và số lượng
+                    window.location.href = '@Url.Action("MuaNgay", "Thanhtoan")' + '?productId=' + productId + '&quantity=' + quantity;
+                });
+            });
+        });
+
+        // Gắn sự kiện cho tất cả các nút có lớp 'add-to-cart-btn' (nút Thêm vào giỏ hàng)
+        document.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                checkLoginAndProceed(function () {
+                    // Lấy số lượng và ID sản phẩm từ input
+                    var quantity = document.getElementById("txtSoluong").value;
+                    var productId = @Model.SanPham.IdSanpham; // Lấy ID sản phẩm từ model
+
+                    // Gửi yêu cầu đến server để thêm sản phẩm vào giỏ hàng
+                    fetch('@Url.Action("AddToCart", "Cart")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            productId: productId,
+                            quantity: quantity
+                        })
+                    })
+                        .then(response => {
+                            if (response.ok) {
+                                window.location.href = '@Url.Action("Index", "Cart")'; // Chuyển đến trang giỏ hàng
+                            } else {
+                                console.error('Error adding to cart');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Request failed', error);
+                        });
+                });
+            });
+        });
+
+        // Xử lý sự kiện cho các hình ảnh thumbnail
+        document.querySelectorAll('.thumbnail-image').forEach((thumbnail, index) => {
+            thumbnail.addEventListener('click', function () {
+                document.querySelector('.thumbnail-image.active')?.classList.remove('active'); // Dùng optional chaining để tránh lỗi nếu không có phần tử active
+                this.classList.add('active');
+            });
+        });
+
+        // //Xử lý mua ngay:
+        //         document.querySelector('.buy-now-btn').addEventListener("click", function (event) {
+        //     var quantity = document.getElementById("txtSoluong").value;  // Get the quantity from the input field
+        //     document.getElementById("soLuongInput").value = quantity;  // Set the value in the hidden input field
+
+        //     // Optionally, you can check if the quantity is valid before submitting
+        //     if (parseInt(quantity) <= 0) {
+        //         alert('Số lượng phải lớn hơn 0');
+        //         event.preventDefault();  // Prevent form submission if quantity is invalid
+        //     }
+        // });
+                // Xử lý mua ngay
+        document.querySelector('.buy-now-btn').addEventListener("click", function (event) {
+            event.preventDefault(); // Ngăn không để form submit ngay lập tức
+
+            var quantity = document.getElementById("txtSoluong").value;
+            if (!quantity || quantity <= 0) {
+                alert('Vui lòng nhập số lượng hợp lệ.');
+                return;
+            }
+
+            var userLoggedIn = '@ViewBag.UserName'; // Kiểm tra trạng thái đăng nhập từ ViewBag
+            if (!userLoggedIn) {
+                // alert('Bạn cần đăng nhập để mua hàng!');
+                window.location.href = '@Url.Action("DangNhap", "Home")';
+            } else {
+                // Submit form mua ngay
+                document.getElementById('buyNowForm').submit();
+            }
+        });
+
+
+           
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/2c6b4ea792.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/Chitietsanpham.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
