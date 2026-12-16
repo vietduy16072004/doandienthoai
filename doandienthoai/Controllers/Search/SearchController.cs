@@ -28,11 +28,12 @@ namespace doandienthoai.Controllers
             }
 
             // Chuyển query và các chuỗi tên sản phẩm, danh mục về chữ thường để tìm kiếm không phân biệt hoa thường
+            query = query.Trim();
+            ViewData["SearchQuery"] = query;
             query = query.ToLower();
 
             // Tìm kiếm sản phẩm theo tên hoặc theo danh mục
-            var products = db.Sanphams
-                .Include(p => p.IdDanhmucNavigation) // Kết hợp với bảng danh mục nếu có
+            var products = db.Sanphams.AsNoTracking()
                 .Where(p => p.Tensanpham.ToLower().Contains(query) || // Tìm trong tên sản phẩm
                             (p.IdDanhmucNavigation != null && p.IdDanhmucNavigation.Tendanhmuc.ToLower().Contains(query))) // Tìm trong tên danh mục
                 .ToList(); // Lấy danh sách sản phẩm tìm được
